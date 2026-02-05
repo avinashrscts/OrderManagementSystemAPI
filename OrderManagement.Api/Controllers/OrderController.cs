@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using OrderManagement.Application.DTOs;
 using OrderManagement.Application.Interfaces;
 
@@ -6,6 +7,7 @@ namespace OrderManagementSystemApi.Api.Controllers
 {
     namespace OrderManagement.Api.Controllers
     {
+        [Authorize(Policy = "ManagerOnly")]
         [ApiController]
         [Route("api/[controller]")]
         public class OrderController : ControllerBase
@@ -20,6 +22,7 @@ namespace OrderManagementSystemApi.Api.Controllers
             /// <summary>
             /// Place a new order (Customer).
             /// </summary>
+            
             [HttpPost]
             [ProducesResponseType(typeof(OrderDto), 201)]
             [ProducesResponseType(400)]
